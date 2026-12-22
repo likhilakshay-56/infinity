@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JanSetu | Citizen Grievance Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">🇮🇳</div>
+        <div>
+            <h2>JanSetu</h2>
+            <small>SMART GOVERNANCE</small>
+        </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <nav>
+        <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+        <a href="#submit" class="nav-link">＋ Submit Grievance</a>
+        <a href="#complaints" class="nav-link">▤ Grievance Management</a>
+        <a href="#intensity" class="nav-link">⚡ Priority Monitoring</a>
+        <a href="#analytics" class="nav-link">◫ Reports & Analytics</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="india-strip">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <p>Digital India Initiative</p>
+        <small>AI-Powered Public Service</small>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div>
+            <p class="eyebrow">GOVERNMENT SERVICE PORTAL</p>
+            <h1>Grievance Management Dashboard</h1>
+            <p class="date-text" id="currentDate"></p>
+        </div>
+
+        <div class="top-actions">
+            <span class="online-status">
+                <span class="online-dot"></span>
+                System Online
+            </span>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>District Admin</small>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard">
+
+        <div class="welcome-banner">
+
+            <div>
+                <span class="welcome-tag">🇮🇳 DIGITAL INDIA · SMART GOVERNANCE</span>
+
+                <h2>Making Every Grievance Count.</h2>
+
+                <p>
+                    One platform for transparent, accountable and
+                    intelligent citizen grievance resolution.
+                </p>
+            </div>
+
+            <div class="banner-symbol">🏛️</div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="section-title">
+            <div>
+                <h2>Overview</h2>
+                <p>Grievance statistics at a glance</p>
+            </div>
+
+            
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card orange">
+                <div class="stat-top">
+                    <span>Total Complaints</span>
+                    <div class="stat-icon">▤</div>
+                </div>
+                <h2 id="totalCount">248</h2>
+                <small>All registered grievances</small>
+            </div>
+
+
+            <div class="stat-card blue">
+                <div class="stat-top">
+                    <span>Pending</span>
+                    <div class="stat-icon">◷</div>
+                </div>
+                <h2 id="pendingCount">42</h2>
+                <small>Awaiting department action</small>
+            </div>
+
+
+            <div class="stat-card purple">
+                <div class="stat-top">
+                    <span>In Progress</span>
+                    <div class="stat-icon">⚙</div>
+                </div>
+                <h2 id="progressCount">76</h2>
+                <small>Currently being addressed</small>
+            </div>
+
+
+            <div class="stat-card green">
+                <div class="stat-top">
+                    <span>Resolved</span>
+                    <div class="stat-icon">✓</div>
+                </div>
+                <h2 id="resolvedCount">130</h2>
+                <small>Successfully resolved</small>
+            </div>
+
+        </div>
+
+
+        <!-- CHARTS -->
+
+        <div class="charts-grid">
+
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Complaint Registration Trends</h3>
+                        <p>Monthly grievance activity</p>
+                    </div>
+                    
+                </div>
+
+                <canvas id="trendChart" height="230"></canvas>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Complaint Distribution</h3>
+                        <p>By grievance category</p>
+                    </div>
+                </div>
+
+                <canvas id="categoryChart" height="230"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECOND DASHBOARD ROW -->
+
+        <div class="charts-grid">
+
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Department Performance</h3>
+                        <p>Share of complaints resolved</p>
+                    </div>
+                </div>
+
+                <div id="departmentChart"></div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Resolution Overview</h3>
+                        <p>Current grievance distribution</p>
+                    </div>
+                </div>
+
+                <div class="resolution-box">
+
+                    <div class="resolution-circle">
+                        <div>
+                            <strong id="resolutionRate">52.4%</strong>
+                            <small>Resolved</small>
+                        </div>
+                    </div>
+
+                    <div class="resolution-legend">
+                        <p><span class="dot green-dot"></span> Resolved <b id="legendResolved">130</b></p>
+                        <p><span class="dot orange-dot"></span> Pending <b id="legendPending">42</b></p>
+                        <p><span class="dot blue-dot"></span> In Progress <b id="legendProgress">76</b></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUBMIT GRIEVANCE -->
+
+    <section id="submit">
+
+        <div class="section-title">
+            <div>
+                <h2>Submit a Grievance</h2>
+                <p>Register a new citizen complaint</p>
+            </div>
+        </div>
+
+        <div class="content-card">
+
+            <div class="form-heading">
+                <div class="form-icon">📝</div>
+                <div>
+                    <h3>Citizen Complaint Registration</h3>
+                    <p>Provide accurate information for faster resolution.</p>
+                </div>
+            </div>
+
+
+            <form id="grievanceForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Citizen Name *</label>
+                        <input type="text" id="citizenName"
+                               placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" id="mobile"
+                               placeholder="Enter mobile number"
+                               pattern="[0-9]{10}"
+                               maxlength="10">
+                    </div>
+
+                    <div class="form-group">
+                        <label>District / City *</label>
+                        <input type="text" id="district"
+                               placeholder="Enter district" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Area / Locality *</label>
+                        <input type="text" id="location"
+                               placeholder="Enter area or locality" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Language</label>
+                        <select id="language">
+                            <option>English</option>
+                            <option>Telugu</option>
+                            <option>Hindi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Complaint Category</label>
+                        <select id="category">
+                            <option value="auto">Automatic AI Classification</option>
+                            <option>Water Supply</option>
+                            <option>Sanitation</option>
+                            <option>Roads</option>
+                            <option>Electricity</option>
+                            <option>Healthcare</option>
+                            <option>Drainage</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Complaint Title *</label>
+                    <input type="text" id="complaintTitle"
+                           placeholder="Briefly describe your issue" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Detailed Complaint *</label>
+                    <textarea id="description"
+                              placeholder="Explain your problem, duration and urgency..."
+                              required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo">Photo of the problem (take it with location turned on)</label>
+                    <input type="file" id="photo" accept="image/*">
+                    <img id="photoPreview" alt="Selected photo" hidden>
+                    <p id="photoInfo" role="status"></p>
+                    <button type="button" class="secondary-btn" id="gpsBtn" hidden>Use my current location</button>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="secondary-btn">Clear Form</button>
+                    <button type="submit" class="primary-btn">
+                        Analyse & Submit Complaint →
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="submissionResult"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRIORITY MONITORING -->
+
+    <section id="intensity">
+
+        <div class="section-title">
+            <div>
+                <h2>Priority & Intensity Monitoring</h2>
+                <p>AI-assisted assessment of complaint urgency</p>
+            </div>
+        </div>
+
+        <div class="intensity-grid">
+
+            <div class="intensity-card low">
+                <span>LOW PRIORITY</span>
+                <h2 id="lowCount">65</h2>
+                <small>Normal attention</small>
+            </div>
+
+            <div class="intensity-card medium">
+                <span>MEDIUM PRIORITY</span>
+                <h2 id="mediumCount">92</h2>
+                <small>Needs attention</small>
+            </div>
+
+            <div class="intensity-card high">
+                <span>HIGH PRIORITY</span>
+                <h2 id="highCount">67</h2>
+                <small>Priority action</small>
+            </div>
+
+            <div class="intensity-card critical">
+                <span>CRITICAL PRIORITY</span>
+                <h2 id="criticalCount">24</h2>
+                <small>Immediate review</small>
+            </div>
+
+        </div>
+
+
+        <div class="content-card critical-panel">
+
+            <div class="card-heading">
+                <div>
+                    <h3>🚨 Critical Grievance Queue</h3>
+                    <p>Unresolved complaints requiring urgent review</p>
+                </div>
+                <span class="critical-tag">HIGH ALERT</span>
+            </div>
+
+            <div id="criticalList"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GRIEVANCE MANAGEMENT -->
+
+    <section id="complaints">
+
+        <div class="section-title">
+            <div>
+                <h2>Grievance Management</h2>
+                <p>View and manage registered complaints</p>
+            </div>
+        </div>
+
+        <div class="content-card">
+
+            <div class="table-toolbar">
+
+                <input type="search" id="searchInput"
+                       placeholder="Search complaint, ID or department...">
+
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+                </select>
+
+                <select id="intensityFilter">
+                    <option value="All">All Intensities</option>
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                    <option>Critical</option>
+                </select>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COMPLAINT ID</th>
+                            <th>CITIZEN / ISSUE</th>
+                            <th>LOCATION</th>
+                            <th>DEPARTMENT</th>
+                            <th>INTENSITY</th>
+                            <th>PHOTO PROOF</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="complaintTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <p class="table-note" id="tableCount"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANALYTICS -->
+
+    <section id="analytics">
+
+        <div class="section-title">
+            <div>
+                <h2>Reports & Analytics</h2>
+                <p>Governance insights and operational indicators</p>
+            </div>
+        </div>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <span>AVERAGE RESOLUTION TIME</span>
+                <h2 id="avgDays">–</h2>
+                <small>Registration to resolution</small>
+            </div>
+
+            <div class="analytics-card">
+                <span>COMPLAINTS WITH PHOTO</span>
+                <h2 id="photoCount">0</h2>
+                <small>Photo proof attached</small>
+            </div>
+
+            <div class="analytics-card">
+                <span>POTENTIAL DUPLICATES</span>
+                <h2 id="duplicateCount">0</h2>
+                <small>Similar complaints detected</small>
+            </div>
+
+            <div class="analytics-card">
+                <span>CONNECTED DEPARTMENTS</span>
+                <h2>6</h2>
+                <small>Departments in routing rules</small>
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h3>Platform Intelligence Capabilities</h3>
+
+            <div class="feature-list">
+
+                <div>✓ Multilingual complaint input</div>
+                <div>✓ AI-assisted complaint classification</div>
+                <div>✓ Automatic department recommendation</div>
+                <div>✓ Priority and intensity assessment</div>
+                <div>✓ Similar complaint identification</div>
+                <div>✓ Unresolved complaint escalation</div>
+                <div>✓ Department performance monitoring</div>
+                <div>✓ Critical complaint prioritization</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-strip"></div>
+
+        <h3>🇮🇳 JanSetu</h3>
+
+        <p>
+            AI-Assisted Citizen Grievance Classification and Routing
+        </p>
+
+        <small>
+            Prototype for Smart Governance · Data is saved in this browser only
+        </small>
+
+    </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
+<script src="photo.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
